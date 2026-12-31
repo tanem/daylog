@@ -30,9 +30,9 @@ const buildBanner = (
       aria-label="Attendance summary"
     >
       <div
-        class="attendance-percentage ${ok
-          ? 'attendance-ok'
-          : 'attendance-below'}"
+        class="attendance-percentage ${
+          ok ? 'attendance-ok' : 'attendance-below'
+        }"
       >
         ${percentage}%
       </div>
@@ -87,9 +87,9 @@ export const renderLogView = async (
   const notesInput = html`
     <textarea
       id="entry-notes"
-      placeholder=${initialReason === 'wfh'
-        ? WFH_PLACEHOLDER
-        : DEFAULT_PLACEHOLDER}
+      placeholder=${
+        initialReason === 'wfh' ? WFH_PLACEHOLDER : DEFAULT_PLACEHOLDER
+      }
       rows="3"
     />
   ` as HTMLTextAreaElement
