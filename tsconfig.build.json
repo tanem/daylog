@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.json",
-  "exclude": ["e2e", "playwright.config.ts"]
+  "exclude": ["e2e", "playwright.config.ts", "playwright.verify.config.ts"]
 }

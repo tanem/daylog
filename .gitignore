@@ -1,8 +1,10 @@
 node_modules/
 dist/
 coverage/
+monocart-report/
 test-results/
 playwright-report/
 blob-report/
+verify-results/
 *.local
 .DS_Store

@@ -52,7 +52,7 @@ Keep these instructions minimal: only rules and constraints an agent cannot infe
 - Locale: `en-NZ` for all date/time formatting.
 - NZ English in all docs, comments, and UI text (e.g. "colour", "organised", "behaviour"). CSS/JS API names like `color` are unchanged.
 - CSS: use existing custom properties (`--bg`, `--accent`, etc.), BEM-lite class naming (`.parent-child`).
-- Run `npm run check` before pushing.
+- Run `npm run check` before pushing. Before opening a PR that touches `src/`, `public/`, `index.html`, dependencies or the build, follow `.claude/skills/verify-daylog/SKILL.md`.
 - Commits: conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`). Body lines use `- ` hyphen bullets, not prose paragraphs.
 - Comments: only for non-obvious logic, decisions, or trade-offs. Do not restate what the code already says.
 - Plain, technical language in all docs, comments, and UI text. No marketing or hyperbolic phrasing.
@@ -61,9 +61,9 @@ Keep these instructions minimal: only rules and constraints an agent cannot infe
 
 ## Tests
 
-Testing philosophy follows Kent C. Dodds' [Testing Trophy](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications): integration tests that resemble real usage give the most confidence per line of test code. Simplicity over speed: one test runner, one config, one mental model.
+Testing philosophy follows Kent C. Dodds' [Testing Trophy](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications): integration tests that resemble real usage give the most confidence per line of test code. Simplicity over speed: one test runner, one mental model.
 
-- **Single runner**: [Playwright](https://playwright.dev/) only. No Vitest, no jsdom. Tests run against the real Vite dev server in real browsers.
+- **Single runner**: [Playwright](https://playwright.dev/) only. No Vitest, no jsdom. `npm test` runs against the real Vite dev server in real browsers. `npm run verify` runs `production-build.spec.ts` against the production build.
 - **Multi-browser**: Chromium, Firefox, WebKit. Covers desktop and mobile browser engines.
 - **Locator priority** (mirrors Testing Library): `getByRole` > `getByLabel` > `getByText` > CSS locator (last resort, e.g. checking classes). Query the page the way a user would.
 - **Feature-based organisation**: specs are organised by user journey (`entry-crud`, `encryption-lifecycle`, `settings`), not by source module.
@@ -72,6 +72,7 @@ Testing philosophy follows Kent C. Dodds' [Testing Trophy](https://kentcdodds.co
 - **Time control**: use `page.clock` for time-dependent features (brute-force backoff, auto-lock). Install the clock after IDB operations to avoid interfering with IndexedDB internals.
 - **Brute-force testing**: prefer seeding the `failedAttempts` counter via `page.evaluate()` + direct IDB writes over looping through PBKDF2 calls. This keeps tests fast without sacrificing realism.
 - **Downloads**: use Playwright's `page.waitForEvent('download')` to intercept and verify export file content.
+- **Shared fixtures**: import `test` and `expect` from `e2e/fixtures.ts`, not `@playwright/test`. It fails a test on any console error, page error or failed request.
 - **Shared helpers**: `e2e/helpers.ts` provides reusable actions (`navigateTo`, `saveEntry`, `enableEncryption`, `unlockApp`, `clearData`). Keep helpers thin: they should compose real user interactions, not abstract them away.
 - **Coverage**: reported via `monocart-reporter` (V8 coverage with source maps). Not enforced with thresholds: good coverage follows naturally from thorough user journey tests.
 - Dev-only dependencies go in `devDependencies`. The zero-runtime-dependency rule applies to production bundles only.

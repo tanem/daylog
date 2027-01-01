@@ -33,6 +33,14 @@ jobs:
 
       - run: npm run typecheck
 
-      - run: npm run test:coverage
+      - run: npm test
 
-      - run: npm run build
+      # Builds the app, then checks that build.
+      - run: npm run verify
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: verify-results
+          path: verify-results
+          if-no-files-found: ignore

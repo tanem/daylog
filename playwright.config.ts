@@ -5,6 +5,9 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: 'e2e',
 
+  // Needs the production build: playwright.verify.config.ts runs it.
+  testIgnore: 'production-build.spec.ts',
+
   // Sequential within a file (journey steps read top-to-bottom), parallel across files.
   fullyParallel: false,
 
@@ -20,9 +23,12 @@ export default defineConfig({
         outputFile: 'coverage/index.html',
         coverage: {
           reports: ['v8', 'console-details'],
-          sourceFilter: (sourcePath: string) =>
-            sourcePath.search(/src\//) !== -1 &&
-            !sourcePath.includes('node_modules'),
+          entryFilter: ({ url }: { url: string }) =>
+            /^\/src\/.*\.ts$/.test(new URL(url).pathname),
+          // Vite's source maps hold only a file name, so take the folder from
+          // the URL the module was served at.
+          sourcePath: (filePath: string, info: { distFile?: string }) =>
+            info.distFile?.replace(/^[^/]+\//, '') ?? filePath,
         },
       },
     ],

@@ -1,6 +1,6 @@
 // Settings user journeys: attendance tracking, export, danger zone.
 
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 import { enableEncryption, navigateTo, resetApp, saveEntry } from './helpers'
 
 test.beforeEach(async ({ page }) => {
@@ -136,6 +136,30 @@ test.describe('export', () => {
     await confirmBtn.click()
     const download = await downloadPromise
     expect(download.suggestedFilename()).toMatch(/\.json$/)
+  })
+
+  test('downloads nothing before the confirmation', async ({ page }) => {
+    const downloads: string[] = []
+    page.on('download', (d) =>
+      downloads.push(d.suggestedFilename().replace(/^.*\./, '')),
+    )
+    // Shows settings with encryption off first, then on.
+    await enableEncryption(page, 'testpin123')
+
+    const confirmBtn = page.getByRole('button', {
+      name: 'Confirm: download plaintext file?',
+    })
+    await page.getByRole('button', { name: 'Export as JSON' }).click()
+    await confirmBtn.click()
+
+    // Downloads arrive in order, so once the CSV is here, so is every JSON.
+    const csvPromise = page.waitForEvent('download', (d) =>
+      d.suggestedFilename().endsWith('.csv'),
+    )
+    await page.getByRole('button', { name: 'Export as CSV' }).click()
+    await confirmBtn.click()
+    await csvPromise
+    expect(downloads).toEqual(['json', 'csv'])
   })
 })
 

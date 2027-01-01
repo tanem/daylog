@@ -14,5 +14,10 @@
     "strict": true,
     "target": "ES2020"
   },
-  "include": ["src", "e2e", "playwright.config.ts"]
+  "include": [
+    "src",
+    "e2e",
+    "playwright.config.ts",
+    "playwright.verify.config.ts"
+  ]
 }
