@@ -3,7 +3,9 @@
 // handling events (onclick, onchange, …), boolean properties (checked,
 // selected, disabled), and DOM properties (value) transparently.
 
-import htm from 'htm'
+// The mini build, because the default one caches static templates: it returns
+// the same node, with its old values and listeners, on every render.
+import htm from 'htm/mini'
 
 // Properties that must be set directly on the element rather than via
 // setAttribute, because they hold runtime state.
