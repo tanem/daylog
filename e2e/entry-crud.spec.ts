@@ -1,6 +1,6 @@
 // Entry CRUD user journeys: log, edit, delete, and view history.
 
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 import { navigateTo, resetApp, saveEntry } from './helpers'
 
 test.beforeEach(async ({ page }) => {

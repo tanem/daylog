@@ -35,14 +35,15 @@ const cspPlugin = (): Plugin => ({
   },
 })
 
-// Base path for GitHub Pages. Only applied during builds so the dev server
-// (used by Playwright in CI) always serves source files at '/src/...'.
-export default defineConfig(({ command }) => {
-  const base =
-    command === 'build' && process.env.GITHUB_ACTIONS ? '/daylog/' : '/'
+// Base path for GitHub Pages. Applied to builds and to the preview server that
+// serves them, so the dev server always serves source files at '/src/...'.
+export default defineConfig(({ command, isPreview }) => {
+  const base = command === 'build' || isPreview ? '/daylog/' : '/'
 
   return {
     base,
+    // Answer a missing file with a 404, as GitHub Pages does, not index.html.
+    appType: 'mpa',
     define: {
       __APP_VERSION__: JSON.stringify(version),
     },

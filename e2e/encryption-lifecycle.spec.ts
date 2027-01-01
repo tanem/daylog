@@ -1,6 +1,6 @@
 // Encryption lifecycle user journeys: enable, unlock, change PIN, disable, brute-force.
 
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 import {
   enableEncryption,
   lockSession,
@@ -48,6 +48,18 @@ test.describe('enabling encryption', () => {
     await page.getByRole('button', { name: 'Enable encryption' }).click()
 
     await expect(page.getByText('PINs do not match')).toBeVisible()
+  })
+})
+
+test.describe('PIN fields', () => {
+  test('start empty each time settings is shown', async ({ page }) => {
+    await enableEncryption(page, TEST_PIN)
+    await expect(page.locator('.pin-strength')).toBeEmpty()
+
+    await page.getByLabel('Current PIN').fill(TEST_PIN)
+    await navigateTo(page, 'log')
+    await navigateTo(page, 'settings')
+    await expect(page.getByLabel('Current PIN')).toHaveValue('')
   })
 })
 

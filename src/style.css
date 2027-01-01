@@ -43,8 +43,15 @@
   --badge-holiday-bg: #e0e2e5;
 }
 
+/* A chosen theme also applies to native controls, such as the date picker. */
+[data-theme='light'] {
+  color-scheme: light;
+}
+
 /* ---- Dark palette ---- */
 [data-theme='dark'] {
+  color-scheme: dark;
+
   --accent: #e94560;
   --accent-bg: #bf3048;
   --accent-bg-hover: #d43d57;

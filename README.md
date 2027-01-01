@@ -37,10 +37,11 @@ Requires Node.js. The version is pinned in `.nvmrc`: run `nvm use` to switch to 
 npm install
 npx playwright install --with-deps   # Install browser engines (first time only)
 npm run dev       # Start Vite dev server
-npm run check     # Format, lint, typecheck, test, build
+npm run check     # Format, lint, typecheck, test, verify
 npm run build     # Type-check then build for production
 npm run preview   # Preview the production build locally
 npm test          # Run tests (Playwright, all browsers)
+npm run verify    # Build, then check the production build in Chromium
 npm run test:ui   # Interactive Playwright UI mode
 npm run lint      # ESLint
 npm run format    # Prettier
