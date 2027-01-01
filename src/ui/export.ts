@@ -2,6 +2,7 @@
 
 import { loadAllEntries } from '../entries'
 import { toJSON, toCSV, download } from '../export'
+import { todayISO } from '../dates'
 import { html } from './html'
 
 const CONFIRM_TIMEOUT_MS = 3000
@@ -14,8 +15,7 @@ export const buildExportSection = (encEnabled: boolean): HTMLElement => {
   ): Promise<void> => {
     const allEntries = await loadAllEntries()
     const content = formatter(allEntries)
-    const date = new Date().toISOString().slice(0, 10)
-    download(content, `daylog-export-${date}.${ext}`, mime)
+    download(content, `daylog-export-${todayISO()}.${ext}`, mime)
   }
 
   // Two-step confirmation for export when encryption is enabled.
