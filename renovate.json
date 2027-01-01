@@ -1,19 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:js-app",
-    "helpers:pinGitHubActionDigests",
-    ":maintainLockFilesWeekly",
-    ":rebaseStalePrs"
-  ],
-  "osvVulnerabilityAlerts": true,
-  "dependencyDashboardOSVVulnerabilitySummary": "all",
+  "extends": ["github>tanem/renovate-config", ":pinAllExceptPeerDependencies"],
   "semanticCommitScope": null,
   "automergeStrategy": "squash",
   "packageRules": [
     {
-      "description": "Automerge non-major updates",
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "description": "Automerge pin updates too",
+      "matchUpdateTypes": ["pin"],
       "automerge": true
     },
     {
