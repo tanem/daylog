@@ -6,5 +6,6 @@ test-results/
 playwright-report/
 blob-report/
 verify-results/
+.playwright-cli/
 *.local
 .DS_Store
