@@ -1,4 +1,4 @@
-# Daylog – Copilot Instructions
+# Daylog – Agent Instructions
 
 Offline-only PWA for logging daily work attendance type (office, WFH, leave, sick, public holiday). All data stored in IndexedDB on-device. No backend.
 
@@ -52,7 +52,7 @@ Keep these instructions minimal: only rules and constraints an agent cannot infe
 - Locale: `en-NZ` for all date/time formatting.
 - NZ English in all docs, comments, and UI text (e.g. "colour", "organised", "behaviour"). CSS/JS API names like `color` are unchanged.
 - CSS: use existing custom properties (`--bg`, `--accent`, etc.), BEM-lite class naming (`.parent-child`).
-- Run `npm run check` before pushing. Before opening a PR that touches `src/`, `public/`, `index.html`, dependencies or the build, follow `.claude/skills/verify-daylog/SKILL.md`.
+- Run `npm run check` before pushing. Before opening a PR that touches `src/`, `public/`, `index.html`, dependencies or the build, follow `.agents/skills/verify-daylog/SKILL.md`.
 - Commits: conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`). Body lines use `- ` hyphen bullets, not prose paragraphs.
 - Comments: only for non-obvious logic, decisions, or trade-offs. Do not restate what the code already says.
 - Plain, technical language in all docs, comments, and UI text. No marketing or hyperbolic phrasing.
