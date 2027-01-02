@@ -1,4 +1,8 @@
 {
   "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "types": []
+  },
   "exclude": ["e2e", "playwright.config.ts", "playwright.verify.config.ts"]
 }
